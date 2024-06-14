@@ -1,0 +1,11 @@
+import pandas as pd
+
+def sales_analysis(product: pd.DataFrame, sales: pd.DataFrame) -> pd.DataFrame:
+
+    df = sales.groupby(['product_id'], as_index = False).agg(min=('sale_date', 'min'), max=('sale_date', 'max'))
+
+    output_df_1 = df[df["max"] <="2019-03-31"]
+    output_df_2 = output_df_1[output_df_1["min"] >= "2019-01-01"]
+
+    output_df = output_df_2.merge(product, how="inner", left_on="product_id", right_on="product_id")
+    return output_df[["product_id", "product_name"]]

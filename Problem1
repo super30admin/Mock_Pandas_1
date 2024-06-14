@@ -1,0 +1,6 @@
+import pandas as pd
+
+def not_boring_movies(cinema: pd.DataFrame) -> pd.DataFrame:
+    pd = cinema[cinema['id'] %2 != 0]
+    pd = pd[pd['description'] != "boring"]
+    return pd.sort_values(by=['rating'], ascending=False)
